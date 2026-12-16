@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: digital-twin-builder
+  namespace: digitaltwins
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: digital-twin-builder
+  template:
+    metadata:
+      labels:
+        app: digital-twin-builder
+    spec:
+      containers:
+        - name: digital-twin-builder
+          image: registry.example.com/digital-twins/api/digital-twin-builder:latest
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: digital-twin-builder-config
+          env:
+          - name: DB_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                name: digital-twin-builder-credentials
+                key: db_pass
+          - name: DB_USER
+            valueFrom:
+              secretKeyRef:
+                name: digital-twin-builder-credentials
+                key: db_user
+          - name: KEYCLOAK_CONF_CLIENT_ID
+            valueFrom:
+              secretKeyRef:
+                name: keycloak-credentials
+                key: keycloak_client_id
+          - name: KEYCLOAK_CONF_CLIENT_SECRET
+            valueFrom:
+              secretKeyRef:
+                name: keycloak-credentials
+                key: keycloak_client_secret

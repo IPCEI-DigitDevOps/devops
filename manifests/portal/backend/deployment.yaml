@@ -1,0 +1,124 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: portal-backend
+  namespace: portal
+  labels:
+    app: portal-backend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: portal-backend
+  template:
+    metadata:
+      labels:
+        app: portal-backend
+        version: latest
+    spec:
+      containers:
+        - name: api
+          image: registry.example.com/portal/portal-backend:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 3000
+          resources:
+            requests:
+              cpu: 128m
+              memory: 256Mi
+          env:
+            - name: NODE_ENV
+              value: production
+            - name: PORT
+              value: '3000'
+            - name: LISTEN_PORT
+              value: '3000'
+            - name: HOST
+              value: '0.0.0.0'
+            - name: REDIS_NAMESPACE
+              value: 'portal'
+            - name: REDIS_HOST
+              value: 'redis.redis.svc.cluster.local'
+            - name: REDIS_PORT
+              value: '6379'
+            - name: REDIS_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: portal-backend-credentials
+                  key: REDIS_PASSWORD
+            - name: DB_HOST
+              value: postgres.database.svc.cluster.local
+            - name: DB_PORT
+              value: '5432'
+            - name: DB_USER_NAME
+              valueFrom:
+                secretKeyRef:
+                  name: portal-backend-credentials
+                  key: DB_USER_NAME
+            - name: DB_NAME
+              value: 'platform'
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: portal-backend-credentials
+                  key: DB_PASSWORD
+            - name: MAIL_SENDER_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: portal-backend-credentials
+                  key: MAIL_SENDER_TOKEN
+            - name: RABBIT_URL
+              value: 'rabbitmq.rabbitmq.svc.cluster.local'
+            - name: RABBIT_PORT
+              value: '5672'
+            - name: RABBIT_USER
+              valueFrom:
+                secretKeyRef:
+                  name: portal-backend-credentials
+                  key: RABBIT_USER
+            - name: RABBIT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: portal-backend-credentials
+                  key: RABBIT_PASSWORD
+            - name: KEYCLOAK_URL
+              value: 'http://keycloak.example.com'
+            - name: KEYCLOAK_API_SCOPE
+              value: portal-api
+            - name: KEYCLOAK_CLIENT_ID
+              valueFrom:
+                secretKeyRef:
+                  name: portal-backend-credentials
+                  key: KEYCLOAK_CLIENT_ID
+            - name: KEYCLOAK_CLIENT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: portal-backend-credentials
+                  key: KEYCLOAK_CLIENT_SECRET
+            - name: KEYCLOAK_SESSION_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: portal-backend-credentials
+                  key: KEYCLOAK_SESSION_SECRET
+            - name: KEYCLOAK_NOTIFICATION_CLIENT_ID
+              valueFrom:
+                secretKeyRef:
+                  name: portal-backend-credentials
+                  key: KEYCLOAK_NOTIFICATION_CLIENT_ID
+            - name: KEYCLOAK_NOTIFICATION_CLIENT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: portal-backend-credentials
+                  key: KEYCLOAK_NOTIFICATION_CLIENT_SECRET
+            - name: EMAIL_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: portal-backend-credentials
+                  key: EMAIL_API_KEY
+            - name: GOOGLE_TRANSLATE_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: portal-backend-credentials
+                  key: GOOGLE_TRANSLATE_API_KEY
+            - name: ALLOWED_ORIGINS
+              value: 'http://example.com'

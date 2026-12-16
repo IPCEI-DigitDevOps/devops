@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: fragment-publishing-service-config
+  namespace: digitaltwins
+data:
+  RABBITMQ_URL: "rabbitmq.rabbitmq.svc.cluster.local"
+  RABBITMQ_QUEUE: "fragments.jobs.publish"
+  RABBITMQ_DELETE_QUEUE: "fragments.jobs.delete"
+  RABBITMQ_PORT: "5672"
+  RABBITMQ_AMQP_PORT: "5672"
+
+  S3_ENDPOINT_URL: "http://s3.storage.svc.cluster.local:9000"
+  S3_BUCKET_NAME: "dt-fragments"
+  S3_REGION: "us-east-1"
+
+  GITLAB_URL: "https://gitlab.example.com"
+
+  FRAGMENT_API: "http://fragment-registry:8080/fragment-registry-api/"
+  IMAGE_REGISTRY: "registry.example.com"
+
+  KEYCLOAK_URL: "http://keycloak.example.com"
+  KEYCLOAK_REALM: "digital-twins"
+
+  KEYCLOAK_AUDIENCE: "portal-api"

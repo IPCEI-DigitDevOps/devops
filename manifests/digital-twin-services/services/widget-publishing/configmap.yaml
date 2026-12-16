@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: widget-publishing-service-config
+  namespace: digitaltwins
+data:
+  RABBITMQ_URL: "rabbitmq.rabbitmq.svc.cluster.local"
+  RABBITMQ_QUEUE: "widgets.jobs.publish"
+  RABBITMQ_PORT: "5672"
+  RABBITMQ_AMQP_PORT: "5672"
+
+  S3_ENDPOINT_URL: "s3.storage.svc.cluster.local:9000"
+  S3_BUCKET_NAME: "widgets"
+  S3_REGION: "us-east-1"
+
+  WIDGET_API: "http://example.com/widget-registry-api"
+  PORTAL_GIT_URL: "https://gitlab.example.com/your-group/portal.git"
+
+  KEYCLOAK_URL: "http://keycloak.example.com"
+  KEYCLOAK_REALM: "digital-twins"
+
+  KEYCLOAK_AUDIENCE: "portal-api"

@@ -1,0 +1,54 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: portal
+  namespace: portal
+spec:
+  parentRefs:
+    - name: example-gateway
+      namespace: example-gateway-namespace
+      sectionName: example-listener
+  hostnames:
+    - "example.com"
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /v1/api
+        - path:
+            type: PathPrefix
+            value: /v1/webhook
+        - path:
+            type: PathPrefix
+            value: /protected
+        - path:
+            type: PathPrefix
+            value: /health-check
+        - path:
+            type: PathPrefix
+            value: /docs
+        - path:
+            type: PathPrefix
+            value: /socket.io
+      filters:
+        - type: RequestHeaderModifier
+          requestHeaderModifier:
+            set:
+              - name: platform-agent
+                value: "digital-twins"
+      backendRefs:
+        - name: portal-backend
+          port: 3000
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+      filters:
+        - type: RequestHeaderModifier
+          requestHeaderModifier:
+            set:
+              - name: platform-agent
+                value: "digital-twins"
+      backendRefs:
+        - name: portal-frontend
+          port: 80

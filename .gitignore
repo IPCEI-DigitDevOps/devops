@@ -1,0 +1,5 @@
+.idea/
+
+# Real secrets: commit only *.yaml.example templates
+secret.yaml
+secret-*.yaml

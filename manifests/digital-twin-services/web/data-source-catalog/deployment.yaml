@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: data-source-catalog-web
+  namespace: digitaltwins
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: data-source-catalog-web
+  template:
+    metadata:
+      labels:
+        app: data-source-catalog-web
+    spec:
+      containers:
+      - name: data-source-catalog-web
+        image: registry.example.com/digital-twins/web/data-source-catalog:latest
+        ports:
+        - containerPort: 3001

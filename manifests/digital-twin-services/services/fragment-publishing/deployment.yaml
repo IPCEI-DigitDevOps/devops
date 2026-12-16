@@ -1,0 +1,65 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fragment-publishing-service
+  namespace: digitaltwins
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: fragment-publishing-service
+  template:
+    metadata:
+      labels:
+        app: fragment-publishing-service
+    spec:
+      containers:
+        - name: fragment-publishing-service
+          image: registry.example.com/digital-twins/services/fragment-publishing:latest
+          envFrom:
+            - configMapRef:
+                name: fragment-publishing-service-config
+          env:
+            - name: BUILDKIT_HOST
+              value: "tcp://buildkit:1234"
+            - name: DOCKER_CONFIG
+              value: "/root/.docker"
+            - name: RABBITMQ_USER
+              valueFrom:
+                secretKeyRef:
+                  name: fragment-publishing-service-credentials
+                  key: rabbitmq_username
+            - name: RABBITMQ_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: fragment-publishing-service-credentials
+                  key: rabbitmq_password
+            - name: S3_ACCESS_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: fragment-publishing-service-credentials
+                  key: s3_access_key
+            - name: S3_SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: fragment-publishing-service-credentials
+                  key: s3_secret_key
+            - name: KEYCLOAK_CONF_CLIENT_ID
+              valueFrom:
+                secretKeyRef:
+                  name: keycloak-credentials
+                  key: keycloak_client_id
+            - name: KEYCLOAK_CONF_CLIENT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: keycloak-credentials
+                  key: keycloak_client_secret
+          volumeMounts:
+            - name: image-registry-credentials
+              mountPath: /root/.docker/config.json
+              subPath: .dockerconfigjson
+              readOnly: true
+      volumes:
+        - name: image-registry-credentials
+          secret:
+            secretName: image-registry-secret

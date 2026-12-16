@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fragment-registry-web
+  namespace: digitaltwins
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: fragment-registry-web
+  template:
+    metadata:
+      labels:
+        app: fragment-registry-web
+    spec:
+      containers:
+      - name: fragment-registry-web
+        image: registry.example.com/digital-twins/web/fragment-registry:latest
+        ports:
+        - containerPort: 3001

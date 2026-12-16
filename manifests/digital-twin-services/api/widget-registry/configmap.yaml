@@ -1,0 +1,28 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: widget-registry-config
+  namespace: digitaltwins
+data:
+  DB_HOST: "postgres.database.svc.cluster.local"
+  DB_PORT: "5432"
+  DB_NAME: "widget"
+
+  RABBITMQ_URL: "rabbitmq.rabbitmq.svc.cluster.local"
+  RABBITMQ_PORT: "5672"
+  RABBITMQ_AMQP_PORT: "5672"
+  RABBITMQ_QUEUE: "widgets.jobs.publish"
+
+  KEYCLOAK_URL: "https://keycloak.example.com"
+  KEYCLOAK_REALM: "digital-twins"
+
+  KEYCLOAK_AUDIENCE: "portal-api"
+
+  S3_ENDPOINT_URL: "http://s3.storage.svc.cluster.local:9000"
+  S3_BUCKET_NAME: "widgets"
+  S3_REGION: "us-east-1"
+
+  DIGITAL_TWIN_API: "http://digital-twin:8080/digital-twin-api"
+  DIGITAL_TWIN_BUILDER_API: "http://digital-twin-builder:8080/digital-twin-builder-api"
+
+  CORS_ORIGINS: "https://example.com"

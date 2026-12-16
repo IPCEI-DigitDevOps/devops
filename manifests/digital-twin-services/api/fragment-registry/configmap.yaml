@@ -1,0 +1,26 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: fragment-registry-config
+  namespace: digitaltwins
+data:
+  DB_HOST: "postgres.database.svc.cluster.local"
+  DB_PORT: "5432"
+  DB_NAME: "fragment"
+
+  RABBITMQ_URL: "rabbitmq.rabbitmq.svc.cluster.local"
+  RABBITMQ_PORT: "5672"
+  RABBITMQ_AMQP_PORT: "5672"
+  RABBITMQ_QUEUE: "fragments.jobs.publish"
+  RABBITMQ_QUEUE_DELETE: "fragments.jobs.delete"
+
+  KEYCLOAK_URL: "https://keycloak.example.com"
+  KEYCLOAK_REALM: "digital-twins"
+
+  KEYCLOAK_AUDIENCE: "portal-api"
+
+  S3_ENDPOINT_URL: "http://s3.storage.svc.cluster.local:9000"
+  S3_BUCKET_NAME: "dt-fragments"
+  S3_REGION: "us-east-1"
+
+  CORS_ORIGINS: "https://example.com"

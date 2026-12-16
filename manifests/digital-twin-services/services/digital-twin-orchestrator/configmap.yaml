@@ -1,0 +1,71 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: digital-twin-orchestrator-service-config
+  namespace: digitaltwins
+data:
+  RABBITMQ_HOST: "rabbitmq.rabbitmq.svc.cluster.local"
+  RABBITMQ_PORT: "5672"
+  RABBITMQ_AMQP_PORT: "5672"
+  RABBITMQ_QUEUE_CREATE: "digital-twins.jobs.create"
+  RABBITMQ_QUEUE_DELETE: "digital-twins.jobs.delete"
+  RABBITMQ_QUEUE_MODIFY: "digital-twins.jobs.modify"
+  RABBITMQ_QUEUE_MIGRATE: "digital-twins.jobs.migrate"
+  RABBITMQ_QUEUE_CLONE: "digital-twins.jobs.clone"
+  RABBITMQ_QUEUE_POWER: "digital-twins.jobs.power"
+  RABBITMQ_QUEUE_EXPORT: "digital-twins.jobs.export"
+  RABBITMQ_QUEUE_ARCHIVE_CHECK: "digital-twins.jobs.archive-check"
+
+  DT_BUILDER_API_URL: "http://digital-twin-builder:8080/digital-twin-builder-api"
+  DT_API_URL: "http://digital-twin:8080/digital-twin-api"
+  FRAGMENT_REGISTRY_API_URL: "http://fragment-registry:8080/fragment-registry-api"
+  SIMULATION_API_BASE_URL: "http://simulation-api:8080/simulation-api"
+  SIMULATION_MODEL_REGISTRY_API_URL: "http://simulation-model-registry:8080/simulation-model-registry-api"
+
+  POSTGRES_ADMIN_HOST: "postgres.database.svc.cluster.local"
+  POSTGRES_ADMIN_PORT: "5432"
+  POSTGRES_POOLER_HOST: "postgres-pooler.database.svc.cluster.local"
+  POSTGRES_POOLER_PORT: "6432"
+
+  KAFKA_BOOTSTRAP_SERVERS: "kafka.kafka.svc.cluster.local:9092"
+
+  INGRESS_HOST: "example.com"
+  INGRESS_SCHEME: "wss"
+
+  IMAGE_REGISTRY: "registry.example.com/digital-twins"
+
+  DEPLOY_NAMESPACE: "digitaltwins"
+
+  ROUTING_BACKEND: "gatewayapi"
+  ROUTING_GATEWAY_NAME: "example-gateway"
+  ROUTING_GATEWAY_NAMESPACE: "example-gateway-namespace"
+  ROUTING_CORS_MODE: "filter"
+
+  GPU_SCHEDULING_ENABLED: "false"
+  GPU_NODE_SELECTOR: ""
+  GPU_NODE_TAINT: ""
+  GPU_RESOURCE_NAMES: ""
+
+  KEYCLOAK_URL: "https://keycloak.example.com"
+  KEYCLOAK_REALM: "digital-twins"
+  KEYCLOAK_AUDIENCE: "portal-api"
+
+  FRAGMENT_AUTH_MODE: "enforce"
+  FRAGMENT_AUTH_ISSUER: "https://keycloak.example.com/realms/digital-twins"
+  FRAGMENT_AUTH_AUDIENCE: "js-client"
+
+  KEYCLOAK_ADMIN_CLIENT_ID: "dt-orchestrator-admin"
+
+  DIGITAL_TWIN_MCP_URL: ""
+  NOTIFICATION_API_URL: "https://example.com/notifications-api"
+  PUSH_NOTIFICATIONS_ENABLED: "false"
+
+  DECISIONS_API_URL: "https://example.com/decision-making-api"
+  ANONYMIZATION_API_URL: ""
+
+  S3_ENDPOINT_URL: "http://s3.storage.svc.cluster.local:9000"
+  S3_BUCKET: "dt-ml-models"
+  S3_REGION: "us-east-1"
+  S3_ARCHIVE_BUCKET: "dt-twin-archives"
+  TWIN_ARCHIVE_PART_SIZE_MB: "64"
+  TWIN_ARCHIVE_STOP_TIMEOUT_SECONDS: "600"

@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: digital-twin-builder
+  namespace: digitaltwins
+spec:
+  selector:
+    app: digital-twin-builder
+  ports:
+    - protocol: TCP
+      port: 8080
+      targetPort: 8080
+

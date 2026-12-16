@@ -1,0 +1,54 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: digital-twin
+  namespace: digitaltwins
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: digital-twin
+  template:
+    metadata:
+      labels:
+        app: digital-twin
+    spec:
+      containers:
+        - name: digital-twin
+          image: registry.example.com/digital-twins/api/digital-twin:latest
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: digital-twin-config
+          env:
+          - name: DB_USER
+            valueFrom:
+              secretKeyRef:
+                name: digital-twin-credentials
+                key: db_user
+          - name: DB_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                name: digital-twin-credentials
+                key: db_pass
+          - name: KEYCLOAK_CONF_CLIENT_ID
+            valueFrom:
+              secretKeyRef:
+                name: keycloak-credentials
+                key: keycloak_client_id
+          - name: KEYCLOAK_CONF_CLIENT_SECRET
+            valueFrom:
+              secretKeyRef:
+                name: keycloak-credentials
+                key: keycloak_client_secret
+          - name: RABBITMQ_USER
+            valueFrom:
+              secretKeyRef:
+                name: digital-twin-credentials
+                key: rabbitmq_username
+          - name: RABBITMQ_PASS
+            valueFrom:
+              secretKeyRef:
+                name: digital-twin-credentials
+                key: rabbitmq_password

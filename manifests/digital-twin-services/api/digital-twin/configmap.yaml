@@ -1,0 +1,31 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: digital-twin-config
+  namespace: digitaltwins
+data:
+  DB_HOST: "postgres.database.svc.cluster.local"
+  DB_PORT: "5432"
+  DB_NAME: "digitaltwin"
+
+  RABBITMQ_HOST: "rabbitmq.rabbitmq.svc.cluster.local"
+  RABBITMQ_PORT: "5672"
+  RABBITMQ_AMQP_PORT: "5672"
+  RABBITMQ_QUEUE_CREATE: "digital-twins.jobs.create"
+  RABBITMQ_QUEUE_DELETE: "digital-twins.jobs.delete"
+  RABBITMQ_QUEUE_MODIFY: "digital-twins.jobs.modify"
+  FLAG_SEND_TO_QUEUE: "True"
+
+  KEYCLOAK_URL: "http://keycloak.example.com"
+  KEYCLOAK_REALM: "digital-twins"
+  KEYCLOAK_AUDIENCE: "portal-api"
+
+  PORTAL_BASE_PATH: "/"
+
+  FRAGMENT_REGISTRY_URL: "http://fragment-registry:8080/fragment-registry-api"
+  WIDGET_REGISTRY_URL: "http://widget-registry:8080/widget-registry-api"
+
+  INGRESS_HOST: "example.com"
+  INGRESS_SCHEME: "wss"
+
+  CORS_ORIGINS: "http://example.com"

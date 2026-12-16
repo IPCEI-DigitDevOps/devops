@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: digital-twin-web
+  namespace: digitaltwins
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: digital-twin-web
+  template:
+    metadata:
+      labels:
+        app: digital-twin-web
+    spec:
+      containers:
+      - name: digital-twin-web
+        image: registry.example.com/digital-twins/web/digital-twin:latest
+        ports:
+        - containerPort: 3001

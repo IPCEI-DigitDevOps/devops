@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: digital-twin-builder-config
+  namespace: digitaltwins
+data:
+  DB_HOST: "postgres.database.svc.cluster.local"
+  DB_PORT: "5432"
+  DB_NAME: "digitaltwindraft"
+  FRAGMENT_API: "http://fragment-registry:8080/fragment-registry-api"
+  WIDGET_API: "http://widget-registry:8080/widget-registry-api"
+
+  KEYCLOAK_URL: "http://keycloak.example.com"
+  KEYCLOAK_REALM: "digital-twins"
+
+  KEYCLOAK_AUDIENCE: "portal-api"
+
+  CORS_ORIGINS: "http://example.com"

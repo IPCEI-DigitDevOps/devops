@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: widget-registry-web
+  namespace: digitaltwins
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: widget-registry-web
+  template:
+    metadata:
+      labels:
+        app: widget-registry-web
+    spec:
+      containers:
+      - name: widget-registry-web
+        image: registry.example.com/digital-twins/web/widget-registry:latest
+        ports:
+        - containerPort: 3001

@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: widget-registry-web
+  namespace: digitaltwins
+spec:
+  selector:
+    app: widget-registry-web
+  ports:
+  - protocol: TCP
+    port: 3001
+    targetPort: 3001
+  type: ClusterIP

@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: widget-publishing-service
+  namespace: digitaltwins
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: widget-publishing-service
+  template:
+    metadata:
+      labels:
+        app: widget-publishing-service
+    spec:
+      containers:
+        - name: widget-publishing-service
+          image: registry.example.com/digital-twins/services/widget-publishing:latest
+          envFrom:
+            - configMapRef:
+                name: widget-publishing-service-config
+          env:
+            - name: RABBITMQ_USER
+              valueFrom:
+                secretKeyRef:
+                  name: widget-publishing-service-credentials
+                  key: rabbitmq_username
+            - name: RABBITMQ_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: widget-publishing-service-credentials
+                  key: rabbitmq_password
+            - name: S3_ACCESS_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: widget-publishing-service-credentials
+                  key: s3_access_key
+            - name: S3_SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: widget-publishing-service-credentials
+                  key: s3_secret_key
+            - name: KEYCLOAK_CONF_CLIENT_ID
+              valueFrom:
+                secretKeyRef:
+                  name: keycloak-credentials
+                  key: keycloak_client_id
+            - name: KEYCLOAK_CONF_CLIENT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: keycloak-credentials
+                  key: keycloak_client_secret

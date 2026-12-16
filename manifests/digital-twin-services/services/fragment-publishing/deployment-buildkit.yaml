@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: buildkit
+  namespace: digitaltwins
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: buildkit
+  template:
+    metadata:
+      labels:
+        app: buildkit
+    spec:
+      containers:
+        - name: buildkitd
+          image: moby/buildkit:latest
+          securityContext:
+            privileged: true
+          command:
+            - buildkitd
+            - --addr
+            - tcp://0.0.0.0:1234
+          ports:
+            - containerPort: 1234
+          env:
+            - name: DOCKER_CONFIG
+              value: /root/.docker
+          volumeMounts:
+            - name: image-registry-credentials
+              mountPath: /root/.docker/config.json
+              subPath: .dockerconfigjson
+              readOnly: true
+      volumes:
+        - name: image-registry-credentials
+          secret:
+            secretName: image-registry-secret

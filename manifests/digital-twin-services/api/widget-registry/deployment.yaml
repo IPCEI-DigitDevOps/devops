@@ -1,0 +1,64 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: widget-registry
+  namespace: digitaltwins
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: widget-registry
+  template:
+    metadata:
+      labels:
+        app: widget-registry
+    spec:
+      containers:
+        - name: widget-registry
+          image: registry.example.com/digital-twins/api/widget-registry:latest
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: widget-registry-config
+          env:
+          - name: DB_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                name: widget-registry-credentials
+                key: db_pass
+          - name: DB_USER
+            valueFrom:
+              secretKeyRef:
+                name: widget-registry-credentials
+                key: db_user
+          - name: RABBITMQ_USER
+            valueFrom:
+              secretKeyRef:
+                name: widget-registry-credentials
+                key: rabbitmq_username
+          - name: RABBITMQ_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                name: widget-registry-credentials
+                key: rabbitmq_password
+          - name: S3_ACCESS_KEY
+            valueFrom:
+              secretKeyRef:
+                name: widget-registry-credentials
+                key: s3_access_key
+          - name: S3_SECRET_KEY
+            valueFrom:
+              secretKeyRef:
+                name: widget-registry-credentials
+                key: s3_secret_key
+          - name: KEYCLOAK_CONF_CLIENT_ID
+            valueFrom:
+              secretKeyRef:
+                name: keycloak-credentials
+                key: keycloak_client_id
+          - name: KEYCLOAK_CONF_CLIENT_SECRET
+            valueFrom:
+              secretKeyRef:
+                name: keycloak-credentials
+                key: keycloak_client_secret
